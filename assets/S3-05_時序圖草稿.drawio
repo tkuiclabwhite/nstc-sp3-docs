@@ -1,0 +1,199 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="SP3 取放時序" id="0">
+    <mxGraphModel dx="2049" dy="1146" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;" value="總主控" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="110" as="sourcePoint" />
+            <mxPoint x="120" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;" value="任務管理" vertex="1">
+          <mxGeometry height="70" width="160" x="370" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="110" as="sourcePoint" />
+            <mxPoint x="450" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;" value="藥瓶辨識&lt;br&gt;運動規劃" vertex="1">
+          <mxGeometry height="70" width="160" x="700" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="110" as="sourcePoint" />
+            <mxPoint x="780" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;" value="手部抓取&lt;br&gt;順應控制&lt;br&gt;硬體抽象層" vertex="1">
+          <mxGeometry height="70" width="160" x="1030" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="110" as="sourcePoint" />
+            <mxPoint x="1110" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=13;fontStyle=1;dashPattern=12 12;" value="loop  [ 驗證失敗，重試 &lt;（ ）次 ]  回到 3 重新辨識" vertex="1">
+          <mxGeometry height="742" width="1190" x="20" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=13;fontStyle=1;dashPattern=12 12;" value="alt  [ 逾時：超過 timeout_s（30 s）]" vertex="1">
+          <mxGeometry height="98" width="1190" x="20" y="1174" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=13;fontStyle=1;dashPattern=12 12;" value="alt  [ 急停 ]" vertex="1">
+          <mxGeometry height="144" width="1190" x="20" y="1358" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="1  /manip/pick_place  goal">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="150" as="sourcePoint" />
+            <mxPoint x="450" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="2  accepted">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="196" as="sourcePoint" />
+            <mxPoint x="120" y="196" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="3  feedback  stage 0 辨識">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="288" as="sourcePoint" />
+            <mxPoint x="120" y="288" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="4  辨識請求">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="334" as="sourcePoint" />
+            <mxPoint x="780" y="334" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="5  藥瓶位置、種類">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="380" as="sourcePoint" />
+            <mxPoint x="450" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="6  feedback  stage 1 規劃">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="426" as="sourcePoint" />
+            <mxPoint x="120" y="426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="7  規劃請求">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="472" as="sourcePoint" />
+            <mxPoint x="780" y="472" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="8  手臂軌跡">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="518" as="sourcePoint" />
+            <mxPoint x="1110" y="518" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="9  feedback  stage 2 接近">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="564" as="sourcePoint" />
+            <mxPoint x="120" y="564" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="10  /manip/joint_command（持續）">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="610" as="sourcePoint" />
+            <mxPoint x="120" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="11  /joint_states（持續）">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="656" as="sourcePoint" />
+            <mxPoint x="1110" y="656" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="12  feedback  stage 3 抓取">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="702" as="sourcePoint" />
+            <mxPoint x="120" y="702" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="13  抓取指令（手勢、握力）">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="748" as="sourcePoint" />
+            <mxPoint x="1110" y="748" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="14  /hand/left、/hand/right">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="794" as="sourcePoint" />
+            <mxPoint x="120" y="794" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="15  /hand/left/state、/hand/right/state">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="840" as="sourcePoint" />
+            <mxPoint x="1110" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="16  抓穩結果">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="886" as="sourcePoint" />
+            <mxPoint x="450" y="886" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="17  feedback  stage 4 驗證">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="932" as="sourcePoint" />
+            <mxPoint x="120" y="932" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="18  feedback  stage 5 放置、6 退回">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="1024" as="sourcePoint" />
+            <mxPoint x="120" y="1024" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="19  result  success、duration_s">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="1070" as="sourcePoint" />
+            <mxPoint x="120" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="停止輸出">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="1208" as="sourcePoint" />
+            <mxPoint x="1110" y="1208" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="result  失敗  MAN-E-001">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="1254" as="sourcePoint" />
+            <mxPoint x="120" y="1254" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;" value="/estop">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="1392" as="sourcePoint" />
+            <mxPoint x="1110" y="1392" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="急停通知（停止所有輸出）">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="1438" as="sourcePoint" />
+            <mxPoint x="450" y="1438" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;fontSize=13;verticalAlign=bottom;dashed=1;endArrow=open;endFill=0;" value="/manip/status  ESTOP、MAN-E-008">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="1484" as="sourcePoint" />
+            <mxPoint x="120" y="1484" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

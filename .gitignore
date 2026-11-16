@@ -1,0 +1,13 @@
+# 測試平台程式：有明文密碼、體積大，不進 git（見 code/README.md）
+code/*
+!code/README.md
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# LibreOffice / 編輯器
+.~lock.*#
+*~
+*.swp
