@@ -15,8 +15,10 @@
    `references/` 總計畫簡報 ＞ `sources/` 子三成員原稿 ＞ `code/` 測試程式。
    發現衝突時照總計畫改，**並回頭修正所有寫錯的文件**，再記進 `docs/decisions.md`。
 3. **照「規劃架構」寫，不照測試程式寫。** `code/` 是從別的專案借來測試功能的，正式系統不會長這樣。
-   - 文件裡**不得**出現 ros2_adult、HuroCup、測試程式的套件名稱或 plugin 名稱（mock_components、
-     topic_based_ros2_control、handpackage、med_detect 等）。
+   - 文件裡**不得**出現 ros2_adult、HuroCup、測試程式的套件名稱、plugin 名稱或內部 topic（mock_components、
+     topic_based_ros2_control、handpackage、med_detect、bottle_localization、armpackage、motor_control、nstc_msgs、
+     主控 demo 的 ExecuteTaskPlan、/arm_move、/hand/cmd 等；完整清單在 check.py 的 BANNED）。
+   - 測試程式現在是 **nstc**（2026-11-12 從 ros2_adult 獨立），快照在 `code/nstc/`，結構與對應模組見 `code/README.md`。
    - **例外：測試平台硬體可以寫**，但一定要標「測試平台／過渡期，正式硬體確定後移植」（見 §6）。
 4. **不屬於子三製作範圍的不寫成子三的工作。** 界線見 §1.5（逐頁出自總計畫簡報）。只寫子三怎麼「用」與「應對」它們；
    子三在**測試平台**上自己做的同類工作（手臂設計、Real-to-Sim 等）可以寫，但一律標「測試平台」，不得寫成子三的計畫產出。
@@ -141,6 +143,13 @@ Dynamixel XM540-W270-R ×14（手臂）、Linker Hand O6 ×2（**五指**；計�
 Jetson AGX Orin；Ubuntu 22.04、ROS2 Humble、Python 3.10；套件 zed-ros2-wrapper、linkerhand-ros2-sdk、dynamixel_sdk、ultralytics（YOLO）。
 - S3-01 第 10 章「現階段測試平台」段、S3-02 第 5 章（版本標「測試平台」，ROS2 寫「Humble（測試平台；正式版依決策 1）」）、
   S3-03 第 29／38 項、S3-04 第 26–40 項。
+- 測試平台另有頭部馬達 3 顆（Dynamixel ID 28 pan、29 tilt、30 roll，跟手臂同一個 driver）帶 ZED；文件目前沒寫頭部（正式頭部屬子一＋喜特，
+  SP3_M-06 第 19–20 項是照喜特 CT_M-06 填的 ROS 層）。
+- **測試程式（nstc）已照 S3-05 實作任務管理**：`/manip/pick_place` 名稱、goal 欄位、arm 0／1／2、stage 0～6、
+  MAN-E-001～008、IDLE／BUSY／ERROR／ESTOP、逾時 30 s 都跟 S3-05 一致。不一致的只有測試程式的暫時做法
+  （Action 型別用主控 demo 的 ExecuteTaskPlan、/manip/status 用 JSON 字串、/estop 用 Bool），**文件照 S3-05 寫，不跟著改**
+  （使用者 2026-11-13：ExecuteTaskPlan「只是 demo」）。對照表在 `code/README.md`。
+- 改 S3-05 的介面（名稱、欄位、階段、錯誤碼）時，要提醒使用者 nstc 的 sp3_task_manager 也要跟著改，反之亦然。
 
 ## 7. 各文件的特定決定
 
@@ -221,7 +230,7 @@ F-02 條碼為延伸項目**不列入**；F-03 6D 位姿**列入**（在子三�
 
 ## 11. 其他
 
-- `code/` 只是參考（查測試平台事實用），build 不會用到；可整包替換成新版本（見 `code/README.md`）。
+- `code/` 只是參考（查測試平台事實用），build 不會用到；`code/nstc` 可整包替換成新版本（見 `code/README.md`）。
   寫進文件前要確認屬於規劃架構，不能把測試程式的名稱寫進去。
-- 工具包放在**公開** GitHub repo（tkuiclabwhite，2026-11-16 使用者決定）。`code/` 不進 git（`code/ros2_adult/hotspot.sh` 等有明文密碼）；**不要把任何密碼、token 寫進文件或本工具包的其他檔案**，commit 前確認沒有。
+- 工具包放在**公開** GitHub repo（tkuiclabwhite，2026-11-16 使用者決定）。`code/` 不進 git（`code/nstc` 的 linkerhand-ros2-sdk `setting.yaml` 有明文密碼）；**不要把任何密碼、token 寫進文件或本工具包的其他檔案**，commit 前確認沒有。
 - 回覆使用者用繁體中文。

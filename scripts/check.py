@@ -23,7 +23,11 @@ from build import VERSION  # noqa: E402
 
 # 不得出現（範本殘留或已決定不寫的詞）
 BANNED = ["□", "S#", "【填寫說明】", "Fasl", "MIT", "ros2_adult", "HuroCup", "相對名稱", "子一發行", "屬總計畫",
-          "DBC", "med_detect", "bottle_detect_v2", "Main Project", "— template"]
+          "DBC", "med_detect", "bottle_detect_v2", "Main Project", "— template",
+          # 測試程式（nstc）的套件、型別與內部 topic
+          "handpackage", "motionpackage", "imageprocess", "bottle_localization", "armpackage", "motor_control",
+          "head_tf", "nstc_msgs", "tku_msgs", "ExecuteTaskPlan", "task_plan_demo", "seven_axis_arm",
+          "/arm_move", "/hand/cmd", "/hand/status", "bottle_detections_3d", "dry_run"]
 # 只能在「測試平台」脈絡出現
 TEST_HW = ["XM540", "Linker Hand", "ZED X Mini", "U2D2", "Jetson AGX Orin"]
 TEST_MARK = ["測試平台", "Test platform", "test platform", "test-platform"]

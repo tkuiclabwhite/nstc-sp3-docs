@@ -33,7 +33,7 @@ Claude 會照 CLAUDE.md 的流程：改 `scripts/fill_s0x.py` → build → chec
 | `references/` | 總計畫完整簡報（pptx）與截圖、子三專案時程表（pdf）、喜特 CT_M-06（對照用，不改） |
 | `sources/` | 子三成員的原稿（內容來源） |
 | `assets/` | 文件要貼的圖；換圖就用同檔名覆蓋 |
-| `code/` | 測試平台程式，只供查事實。**不放進 git**（含明文密碼、體積大），clone 後照 `code/README.md` 自己複製 |
+| `code/` | 測試平台程式（nstc 快照），只供查事實。**不放進 git**（含明文密碼、體積大），clone 後照 `code/README.md` 自己複製 |
 | `output/` | build 產出（會被覆蓋） |
 | `versions/` | 歷代定版，例如 `v0.1_20261106/`（不要覆蓋） |
 
