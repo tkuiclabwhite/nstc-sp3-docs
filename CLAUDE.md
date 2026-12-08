@@ -130,9 +130,10 @@
 | IF-SP3-008 | 模型、軌跡 | L2 | 子三 → 主控（去向子四） | `/manip/planned_trajectory`（trajectory_msgs/JointTrajectory）；「模型」內容待定 |
 
 - 介面套件名 `sp3_interfaces`（依「子計畫_模組」命名）。上列子三自訂的名稱是草案，使用者未反對，沿用。
-- PickPlace 欄位：goal{task_id（T-YYYYMMDD-NNNN）, bottle_class, arm 0 AUTO／1 LEFT／2 RIGHT, place_target, timeout_s 預設 30}；
+- PickPlace 欄位：goal{task_id（T-YYYYMMDD-NNNN）, bottle_class, arm 0 AUTO／1 LEFT／2 RIGHT, place_target, timeout_s 0–300 預設 30}；
   feedback{stage 0 辨識／1 規劃／2 接近／3 抓取／4 驗證／5 放置／6 退回, retry_count}；
-  result{success, error_code（MAN-x-nnn）, message, duration_s}。
+  result{success, error_code（MAN-x-nnn）, message, duration_s}；
+  status{header.stamp, state, error_code, task_id, stage, feedback, last_message, arm_speed, wrist_tilt_deg, place_untilt_deg}（12-08 依測試程式補後 6 個）。
 
 **錯誤碼草案（S3-05 第 9 章）**：MAN-E-001 任務逾時｜002 資料超出範圍｜003 找不到藥瓶｜004 抓取失敗｜
 005 關節狀態中斷｜006 手部狀態中斷｜007 驅動器錯誤（收到 DRV-E-xxx）｜008 急停。
@@ -149,8 +150,9 @@ Jetson AGX Orin；Ubuntu 22.04、ROS2 Humble、Python 3.10；套件 zed-ros2-wra
   MAN-E-001～008、IDLE／BUSY／ERROR／ESTOP、逾時 30 s 都跟 S3-05 一致。不一致的只有測試程式的暫時做法
   （Action 型別用主控 demo 的 ExecuteTaskPlan、/manip/status 用 JSON 字串、/estop 用 Bool），**文件照 S3-05 寫，不跟著改**
   （使用者 2026-11-13：ExecuteTaskPlan「只是 demo」）。對照表在 `code/README.md`。
-- 2026-12-08 再比對：測試程式的 `/manip/status` 多了 feedback、speed、tilt 等欄位，另有 7 個子三網頁用的 `/manip/*`；
-  11-18 全流程模擬一次約 87 s（S3-05 預設 30）。這些**文件先不改**，S3-05 狀態欄位與逾時是否修改待使用者決定（見 open-issues）。
+- 2026-12-08 依測試程式改 S3-05（使用者：「查到新版不同的就改」）：timeout_s 範圍 0–300、預設維持 30（KR）；
+  ManipStatus 補 stage、feedback、last_message、arm_speed、wrist_tilt_deg、place_untilt_deg；S3-01 逾時改寫成「超過 timeout_s（預設 30 秒）」；
+  M-06 /manip/status 單筆估計 250 → 500 bytes。子三網頁用的 7 個 `/manip/*` 是內部測試工具，**不寫進文件**。
 - 改 S3-05 的介面（名稱、欄位、階段、錯誤碼）時，要提醒使用者 nstc 的 sp3_task_manager 也要跟著改，反之亦然。
 
 ## 7. 各文件的特定決定

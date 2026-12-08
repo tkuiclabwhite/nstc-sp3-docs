@@ -10,7 +10,11 @@
 | 影響文件 | 決定 | 理由 | 決定者 |
 |---|---|---|---|
 | 工具包 | `code/nstc` 更新為 12-08 快照；`code/README.md` 差異表加入狀態欄位、逾時、子三網頁用 topic，並列 11-17～12-07 進展與 Q2 失效 | 程式已大幅更新 | 使用者 |
-| S3-01～06 | 交付文件內容本次不改 | 差異都屬測試平台；S3-05 狀態欄位與逾時待決定 | Claude（待使用者確認） |
+| S3-05 | timeout_s 範圍 0–30 → 0–300，預設維持 30（＝KR 單次 ≤ 30 秒） | 測試平台全流程一次約 87 s，上限 300 與程式 task_max_s 一致 | 使用者（「查到新版不同的就改」） |
+| S3-05 | ManipStatus 補 stage、feedback、last_message、arm_speed（單位、範圍（ ））、wrist_tilt_deg、place_untilt_deg | 測試程式的狀態已有這些欄位；速度在測試平台是 Dynamixel 單位，正式單位未定 | 使用者＋Claude（欄位命名） |
+| S3-01 | 任務逾時改寫成「超過任務時限 timeout_s（預設 30 秒）」 | 與 S3-05 一致 | Claude（依原則） |
+| M-06 | /manip/status 單筆估計 250 → 500 bytes | 欄位變多 | Claude（估計） |
+| 全部 | 子三網頁用的 /manip/test_cmd 等 7 個 topic 不寫進文件 | 內部測試工具，不是給總主控的介面 | Claude（依原則） |
 
 ## 2026-11-17
 

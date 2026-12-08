@@ -34,10 +34,10 @@ build.py 不會用到這裡；它只供查測試平台的事實（型號、關�
 |---|---|---|
 | `/manip/pick_place` 型別 | `sp3_interfaces/action/PickPlace` | 主控 demo 的 `interfaces/action/ExecuteTaskPlan`（keys／values 字串陣列；keys 照 PickPlace goal） |
 | error_code | `MAN-E-nnn` 字串 | uint8 1～8＝MAN-E-001～008，完整碼寫在 message |
-| `/manip/status` | `sp3_interfaces/msg/ManipStatus`（state、task_id…） | `std_msgs/String`（JSON），1 Hz；多了 stage_name、last_error、feedback、last_message、dry_run、speed、tilt、untilt、stamp |
+| `/manip/status` | `sp3_interfaces/msg/ManipStatus` | `std_msgs/String`（JSON），1 Hz。欄位對應：last_error→error_code、speed→arm_speed、tilt→wrist_tilt_deg、untilt→place_untilt_deg；stage_name、dry_run 只在測試平台 |
 | `/estop` | 型別待定（待解決 #4） | `std_msgs/Bool` |
 | 手臂／手部指令 | 經主控 `/manip/joint_command`、`/hand/left|right` | 直接呼叫 MoveIt 橋接與 handpackage |
-| timeout_s | 0–30，預設 30（KR ≤30 s） | 預設仍 30，但11-18 全流程模擬一次約 87 s，測試都送 150（上限 task_max_s 300） |
+| timeout_s | 0–300，預設 30（KR ≤30 s） | 一樣；11-18 全流程模擬一次約 87 s，測試都送 150 |
 | 其他 `/manip/*` | 沒有 | 子三自己的網頁用：`/manip/test_cmd`、`/manip/test_result`、`/manip/pose`、`/manip/speed`、`/manip/target`、`/manip/tilt`、`/manip/untilt`（不是給總主控的介面） |
 
 相同的部分：Action 名稱、goal 欄位、arm 0／1／2、stage 0～6 七個階段、MAN-E-001～008 意義、IDLE／BUSY／ERROR／ESTOP、預設逾時 30 s。
