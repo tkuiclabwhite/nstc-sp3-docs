@@ -210,7 +210,7 @@ defs = [
       ["goal.place_target", "string", "—", NA, ("放置位置編號", "Place location ID")],
       ["goal.timeout_s", "float32", "s", "0–300，預設 30", ("任務時限（預設值＝KR 單次 ≤ 30 秒）", "Task time limit (default = KR, ≤ 30 s per pick)")],
       ["feedback.stage", "uint8", "—", "0–6", ("0 辨識、1 規劃、2 接近、3 抓取、4 驗證、5 放置、6 退回", "0 detect, 1 plan, 2 approach, 3 grasp, 4 verify, 5 place, 6 retreat")],
-      ["feedback.retry_count", "uint8", ("次", "count"), f"0–{NA}", ("已重試次數", "Retries so far")],
+      ["feedback.retry_count", "uint8", ("次", "count"), "0–2", ("已重試次數（上限 2，OKR A1-3）", "Retries so far (max 2, OKR A1-3)")],
       ["result.success", "bool", "—", "—", ("是否成功", "Succeeded")],
       ["result.error_code", "string", "—", "MAN-x-nnn（M-01 §8）", ("失敗時的錯誤碼；成功時為空", "Error code on failure; empty on success")],
       ["result.message", "string", "—", "—", ("人可讀說明", "Human-readable message")],

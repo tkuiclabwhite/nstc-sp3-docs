@@ -235,7 +235,7 @@ insert_after(heading("9 狀態與錯誤處理"),
     + bi("錯誤碼：依 M-01 §8，子三模組代碼 MAN，格式為「MAN-等級-三位序號」（例 MAN-E-001），等級 I 資訊、W 警告、E 錯誤、F 致命。",
          "Error codes: per M-01 §8, SP3 module code MAN, format MAN-level-number (e.g. MAN-E-001); levels I info, W warning, E error, F fatal.")
     + bi("任務逾時：單次取放超過任務時限 timeout_s（預設 30 秒），中止並回報錯誤碼。", "Task timeout: abort and report an error code if a pick exceeds timeout_s (default 30 s).")
-    + bi(f"抓取失敗：重試{NA}次，仍失敗則中止並回報錯誤碼。", "Grasp failure: retry (  ) times, then abort and report an error code.")
+    + bi("抓取失敗：最多重試 2 次（OKR A1-3 重試上限 ≤2），仍失敗則中止並回報錯誤碼。", "Grasp failure: retry up to 2 times (OKR A1-3: at most 2), then abort and report an error code.")
     + bi(f"關節狀態中斷：{NA} ms 未更新，停止輸出指令並中止任務。", "Joint states lost: no update for (  ) ms stops output and aborts the task.")
     + bi(f"影像中斷：{NA}秒無影像，辨識失敗並回報錯誤碼。", "Image lost: no image for (  ) s fails detection and reports an error code.")
     + bi("急停：硬體抽象層停止所有輸出，任務中止，解除前不接受新任務。", "E-stop: the HAL stops all output, the task aborts, and no new task is accepted until release."))

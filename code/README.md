@@ -37,10 +37,16 @@ build.py 不會用到這裡；它只供查測試平台的事實（型號、關�
 | `/manip/status` | `sp3_interfaces/msg/ManipStatus` | `std_msgs/String`（JSON），1 Hz。欄位對應：last_error→error_code、speed→arm_speed、tilt→wrist_tilt_deg、untilt→place_untilt_deg；stage_name、dry_run 只在測試平台 |
 | `/estop` | 型別待定（待解決 #4） | `std_msgs/Bool` |
 | 手臂／手部指令 | 經主控 `/manip/joint_command`、`/hand/left|right` | 直接呼叫 MoveIt 橋接與 handpackage |
-| timeout_s | 0–300，預設 30（KR ≤30 s） | 一樣；11-18 全流程模擬一次約 87 s，測試都送 150 |
+| timeout_s | 0–300，預設 30（KR ≤30 s） | 一樣；12-08 全實機成功平均 51.7 s，測試都送 150 |
+| 藥瓶類別 | 4 類 | 12-08 起 b3 暫不使用（b1、b2、b4） |
 | 其他 `/manip/*` | 沒有 | 子三自己的網頁用：`/manip/test_cmd`、`/manip/test_result`、`/manip/pose`、`/manip/speed`、`/manip/target`、`/manip/tilt`、`/manip/untilt`（不是給總主控的介面） |
 
 相同的部分：Action 名稱、goal 欄位、arm 0／1／2、stage 0～6 七個階段、MAN-E-001～008 意義、IDLE／BUSY／ERROR／ESTOP、預設逾時 30 s。
+
+**2026-12-08 Q2 測試**：步驟、結果已複製到 `docs/test-q2-steps-20261208.md`、`docs/test-q2-results-20261208.md`，摘要在 `docs/okr-sp3-quarterly.md`。
+新增的測試平台功能：任務紀錄 `~/sp3_task_logs/tasks_YYYYMMDD.csv`／.jsonl；`retries.grasp: 2`；`grasp.arm_offset_cm` 位置校正；
+重試看不到藥瓶 → 抬起回 ready 再看；夾持壓力零點防呆；「到門檻後鬆」（`hand.grip_relax`，預設 0）；task_id 改當天流水號。
+Q2 新發現的失效（FMEA 要補）：抓空後重試被手臂擋住看不到藥瓶；壓力零點拿到舊讀數；軟瓶 b2 夾太緊（壓感延遲）；遠處物體誤認成藥瓶（−40, 31 附近）。
 
 **2026-11-17～12-07 測試平台的主要進展**（細節在 `nstc/CLAUDE.md`；**文件不寫，只供季報 Q2、FMEA 參考**）：
 - 手臂：stand／ready 兩種姿勢（11-19 開會決定），ready 用錄好的路線兩手同走；避障場景（桌子、後方小桌、其他藥瓶）；

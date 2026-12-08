@@ -28,6 +28,7 @@ Claude 會照 CLAUDE.md 的流程：改 `scripts/fill_s0x.py` → build → chec
 | `docs/decisions.md` | 決策紀錄（為什麼這樣寫） |
 | `docs/open-issues.md` | 待解決事項、要向各單位要的資訊 |
 | `docs/okr-sp3-quarterly.md` | 子三各季 OKR 與測試項目（總計畫 OKR 黃底＝主責、綠底＝配合） |
+| `docs/test-q2-results-20261208.md`、`docs/test-q2-steps-20261208.md` | 子三 Q2 測試結果與步驟（2026-12-08，從 nstc 複製；季報 Q2、FMEA 用） |
 | `scripts/` | `build.py` 產生、`check.py` 檢查、`fill_s01～06.py`、`fill_m06.py` 各文件內容、`seq_diagram.py` 時序圖草稿 |
 | `templates/` | 總計畫範本（只讀，不要改） |
 | `specs/` | 總計畫規範 M-01 Log、M-02 通訊、M-05 命名（判斷依據） |
