@@ -149,6 +149,8 @@ Jetson AGX Orin；Ubuntu 22.04、ROS2 Humble、Python 3.10；套件 zed-ros2-wra
   MAN-E-001～008、IDLE／BUSY／ERROR／ESTOP、逾時 30 s 都跟 S3-05 一致。不一致的只有測試程式的暫時做法
   （Action 型別用主控 demo 的 ExecuteTaskPlan、/manip/status 用 JSON 字串、/estop 用 Bool），**文件照 S3-05 寫，不跟著改**
   （使用者 2026-11-13：ExecuteTaskPlan「只是 demo」）。對照表在 `code/README.md`。
+- 2026-12-08 再比對：測試程式的 `/manip/status` 多了 feedback、speed、tilt 等欄位，另有 7 個子三網頁用的 `/manip/*`；
+  11-18 全流程模擬一次約 87 s（S3-05 預設 30）。這些**文件先不改**，S3-05 狀態欄位與逾時是否修改待使用者決定（見 open-issues）。
 - 改 S3-05 的介面（名稱、欄位、階段、錯誤碼）時，要提醒使用者 nstc 的 sp3_task_manager 也要跟著改，反之亦然。
 
 ## 7. 各文件的特定決定

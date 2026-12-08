@@ -6,7 +6,7 @@ build.py 不會用到這裡；它只供查測試平台的事實（型號、關�
 
 | 資料夾 | 來源 | 內容 |
 |---|---|---|
-| `nstc/` | `~/nstc`（GitHub tkuiclabwhite/nstc；以機器人 .11 為準，2026-11-17 快照） | 測試平台的 ROS2 系統（2026-11-12 從 ros2_adult 獨立，見下） |
+| `nstc/` | `~/nstc`（GitHub tkuiclabwhite/nstc；以機器人 .11 為準，2026-12-08 快照） | 測試平台的 ROS2 系統（2026-11-12 從 ros2_adult 獨立，見下） |
 | `arm_ws/` | Orin `~/arm_ws` 的舊副本 | 程式已併入 `nstc/src/armpackage`；留著是因為手臂說明（README：刻度換算、量測座標）還沒搬 |
 | `isaac_arm7/` | `~/isaac_projects/arm7` | Isaac Lab 端腳本（URDF 轉 USD、物理驗證） |
 
@@ -34,11 +34,22 @@ build.py 不會用到這裡；它只供查測試平台的事實（型號、關�
 |---|---|---|
 | `/manip/pick_place` 型別 | `sp3_interfaces/action/PickPlace` | 主控 demo 的 `interfaces/action/ExecuteTaskPlan`（keys／values 字串陣列；keys 照 PickPlace goal） |
 | error_code | `MAN-E-nnn` 字串 | uint8 1～8＝MAN-E-001～008，完整碼寫在 message |
-| `/manip/status` | `sp3_interfaces/msg/ManipStatus` | `std_msgs/String`（JSON），1 Hz |
+| `/manip/status` | `sp3_interfaces/msg/ManipStatus`（state、task_id…） | `std_msgs/String`（JSON），1 Hz；多了 stage_name、last_error、feedback、last_message、dry_run、speed、tilt、untilt、stamp |
 | `/estop` | 型別待定（待解決 #4） | `std_msgs/Bool` |
 | 手臂／手部指令 | 經主控 `/manip/joint_command`、`/hand/left|right` | 直接呼叫 MoveIt 橋接與 handpackage |
+| timeout_s | 0–30，預設 30（KR ≤30 s） | 預設仍 30，但11-18 全流程模擬一次約 87 s，測試都送 150（上限 task_max_s 300） |
+| 其他 `/manip/*` | 沒有 | 子三自己的網頁用：`/manip/test_cmd`、`/manip/test_result`、`/manip/pose`、`/manip/speed`、`/manip/target`、`/manip/tilt`、`/manip/untilt`（不是給總主控的介面） |
 
 相同的部分：Action 名稱、goal 欄位、arm 0／1／2、stage 0～6 七個階段、MAN-E-001～008 意義、IDLE／BUSY／ERROR／ESTOP、預設逾時 30 s。
+
+**2026-11-17～12-07 測試平台的主要進展**（細節在 `nstc/CLAUDE.md`；**文件不寫，只供季報 Q2、FMEA 參考**）：
+- 手臂：stand／ready 兩種姿勢（11-19 開會決定），ready 用錄好的路線兩手同走；避障場景（桌子、後方小桌、其他藥瓶）；
+  可及範圍實測表；下垂補償 0.14×(前−14.5)；手腕往下 40° 夾取、放下回正 20°。
+- 視覺：頭部馬達刻度動態外參（head_tf），藥罐位置誤差中位數約 2～5 mm（固定外參時 10～19 cm）；.11 實測待做。
+- 手：壓力回饋夾取（每指門檻、壓力零點）。
+- 任務管理：11-19 實機手臂取放 b1～b4 4/4 成功（視覺、手用模擬）；SP3Task 網頁暫代總主控。
+- Q2 實際失效（季報要寫、FMEA 要補）：MoveIt 規劃路線不做碰撞檢查 → 拇指撞桌；場景沒同步進 MoveIt；下垂補償過頭；
+  控制器 spawner 啟動競爭；馬達過載保護洩力；driver 指令佇列延遲 ~270 ms（12-07 改 depth 1）。
 
 ## 換成新版本
 
