@@ -85,7 +85,7 @@ own = [
      "未完成：方法評估中（FoundationPose、Point2Pose）\nNot done: methods under evaluation (FoundationPose, Point2Pose)"),
     (FUNC, "雙臂運動規劃：可規劃手臂移動到抓取點且不碰撞藥櫃\nDual-arm planning: reach the grasp point without hitting the cabinet", "p.29 備註", FAIL,
      "未完成：第一年新增項目\nNot done: added for Year 1"),
-    (FUNC, "四指手抓取：可抓取直徑 10–80 mm 的藥品容器\nFour-finger grasp: containers 10–80 mm in diameter", "p.3；p.29", FAIL,
+    (FUNC, "四指手抓取：可抓取直徑 40–80 mm 的藥品容器（OKR A1-2 驗收情境）\nFour-finger grasp: containers 40–80 mm in diameter (OKR A1-2 acceptance scenario)", "p.3；p.29；OKR A1-2", FAIL,
      "未完成：測試平台使用 Linker Hand O6（五指），正式為四指手\nNot done: test platform uses a five-finger Linker Hand O6; the final hand has four fingers"),
     (FUNC, "順應控制：接觸時以 Kp、Kd 降低剛性，避免夾碎或撞擊\nCompliance: lower stiffness via Kp and Kd on contact to avoid crushing or impact", "p.21；p.29", FAIL, NOT_DONE),
     (FUNC, "失敗重試：抓取失敗後可自動重試，超過次數回報\nRetry: auto-retry after a failed grasp, report after the limit", "p.29", FAIL, NOT_DONE),

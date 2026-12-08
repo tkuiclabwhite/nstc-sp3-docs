@@ -11,3 +11,6 @@ __pycache__/
 .~lock.*#
 *~
 *.swp
+
+# 總計畫 OKR（含 BOM、新創、專利規劃，不公開；要公開再刪這行）
+references/照護4_*OKR*.xlsx
